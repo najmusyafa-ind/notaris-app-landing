@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../sections/SiteHeader.astro';
+import HeroSection from '../sections/HeroSection.astro';
+import RealDashboardSection from '../sections/RealDashboardSection.astro';
+import EkosistemQrSection from '../sections/EkosistemQrSection.astro';
+import KeamananVaultSection from '../sections/KeamananVaultSection.astro';
+import ModulBackOfficeSection from '../sections/ModulBackOfficeSection.astro';
+import AlurKerjaSection from '../sections/AlurKerjaSection.astro';
+import FaqSection from '../sections/FaqSection.astro';
+import FinalCtaSection from '../sections/FinalCtaSection.astro';
+import FooterSection from '../sections/FooterSection.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main id="konten-utama">
+    <HeroSection />
+    <RealDashboardSection />
+    <EkosistemQrSection />
+    <KeamananVaultSection />
+    <ModulBackOfficeSection />
+    <AlurKerjaSection />
+    <FaqSection />
+    <FinalCtaSection />
+  </main>
+  <FooterSection />
+</BaseLayout>

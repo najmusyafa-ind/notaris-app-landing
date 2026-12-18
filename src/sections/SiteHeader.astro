@@ -1,0 +1,95 @@
+---
+import { SITE } from '../data/site';
+import LogoMark from '../components/ui/LogoMark.astro';
+import PillButton from '../components/ui/PillButton.astro';
+---
+
+<header class="absolute inset-x-0 top-0 z-30">
+  <div class="mx-auto max-w-[1216px] px-5 pt-5 xl:px-0 lg:pt-8">
+    <nav aria-label="Navigasi utama">
+      <div class="flex items-center justify-between gap-4">
+        <a href="#" class="inline-flex items-center gap-3">
+          <LogoMark />
+          <span class="flex flex-col leading-tight">
+            <span class="text-[15px] font-semibold text-ink">{SITE.productName}</span>
+            <span class="text-xs text-muted">{SITE.makerName}</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden items-center gap-9 lg:flex">
+          {SITE.navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="text-[15px] font-normal text-ink transition-colors hover:text-brand-deep"
+            >
+              {item.label}
+            </a>
+          ))}
+          <PillButton
+            href={SITE.appUrl}
+            label="Login Klien"
+            variant="ink"
+            size="sm"
+            external
+          />
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <PillButton
+            href={SITE.whatsappUrl}
+            label="Demo"
+            variant="ink"
+            size="sm"
+            external
+          />
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+            aria-label="Menu navigasi"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-linen text-ink"
+          >
+            <svg viewBox="0 0 20 20" class="h-5 w-5" fill="none" aria-hidden="true">
+              <path
+                d="M3 6h14M3 10h14M3 14h14"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu dropdown mobile -->
+      <div
+        id="mobile-nav-panel"
+        class="mt-4 hidden rounded-2xl border border-[var(--border-hairline)] bg-white p-4 shadow-[var(--shadow-card)] lg:hidden"
+      >
+        <div class="flex flex-col gap-3">
+          {SITE.navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-linen"
+            >
+              {item.label}
+            </a>
+          ))}
+          <div class="border-t border-[var(--border-hairline)] pt-2">
+            <PillButton
+              href={SITE.appUrl}
+              label="Masuk ke client.suasanadeveloper.com"
+              variant="linen"
+              size="sm"
+              external
+              fullWidth
+            />
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

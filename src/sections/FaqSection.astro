@@ -1,0 +1,47 @@
+---
+import { FAQ_ITEMS } from '../data/landing';
+import { SITE } from '../data/site';
+import PillButton from '../components/ui/PillButton.astro';
+---
+
+<section id="faq" class="bg-ivory pt-10 pb-16 lg:pt-12 lg:pb-[104px]">
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,412px)_1fr] lg:gap-[88px]">
+      <!-- Kolom Kiri -->
+      <div class="flex flex-col items-start gap-5 lg:sticky lg:top-10">
+        <h2 class="font-serif text-[30px] leading-[1.2] font-semibold tracking-[-0.015em] text-ink lg:text-[36px] lg:leading-[44px]">
+          Pertanyaan umum seputar Notaris App
+        </h2>
+        <p class="max-w-[380px] text-[15px] leading-6 text-muted">
+          Seluruh keterangan merujuk pada kapabilitas resmi sistem Notaris App dari Suasana Developer.
+        </p>
+        <PillButton
+          href={SITE.whatsappUrl}
+          label="Tanya Tim via WhatsApp"
+          variant="linen"
+          external
+        />
+      </div>
+
+      <!-- Daftar pertanyaan (accordion) -->
+      <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+        {FAQ_ITEMS.map((item, index) => (
+          <details class="group py-6" open={index === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] leading-6 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              <span>{item.question}</span>
+              <span
+                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-muted transition-transform duration-200 group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-2 pr-8 text-[15px] leading-6 text-muted">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

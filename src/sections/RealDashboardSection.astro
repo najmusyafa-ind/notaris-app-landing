@@ -1,0 +1,77 @@
+---
+import { DASHBOARD_STAGE } from '../data/landing';
+---
+
+<section
+  id="tampilan-sistem"
+  class="border-y border-[var(--border-hairline)] bg-linen py-16 lg:py-[104px]"
+>
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <!-- Bagian atas -->
+    <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <h2 class="max-w-[540px] font-serif text-[30px] leading-[1.2] font-semibold tracking-[-0.015em] text-ink lg:text-[36px] lg:leading-[44px]">
+        {DASHBOARD_STAGE.headingLines.map((line, index) => (
+          <>
+            {line}
+            {index < DASHBOARD_STAGE.headingLines.length - 1 && <br />}
+          </>
+        ))}
+      </h2>
+      <p class="max-w-[520px] text-[15px] leading-[26px] text-muted">
+        {DASHBOARD_STAGE.lead}
+      </p>
+    </div>
+
+    <!-- Preview dashboard dan catatan singkat -->
+    <div class="mt-10 grid items-center gap-10 lg:mt-14 lg:grid-cols-[minmax(0,860px)_minmax(0,300px)]">
+      <div class="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-white shadow-[var(--shadow-window)]">
+        <div class="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] bg-ivory px-4 py-3 sm:px-5">
+          <div class="flex items-center gap-2" aria-hidden="true">
+            <span class="h-2 w-2 rounded-full bg-brand"></span>
+            <span class="h-2 w-2 rounded-full bg-brass"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-brand"></span>
+          </div>
+          <span class="truncate text-xs text-muted">{DASHBOARD_STAGE.browserUrl}</span>
+          <span class="hidden text-xs font-semibold text-brand-deep sm:inline">
+            {DASHBOARD_STAGE.browserBadge}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          data-lightbox-src={DASHBOARD_STAGE.screenshot.src}
+          data-lightbox-caption={DASHBOARD_STAGE.screenshot.caption}
+          aria-label="Perbesar tangkapan layar asli dashboard Notaris App"
+          class="group relative block w-full cursor-zoom-in text-left"
+        >
+          <img
+            src={DASHBOARD_STAGE.screenshot.src}
+            alt={DASHBOARD_STAGE.screenshot.alt}
+            width={DASHBOARD_STAGE.screenshot.width}
+            height={DASHBOARD_STAGE.screenshot.height}
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+          <span
+            class="pointer-events-none absolute right-4 bottom-4 rounded-full bg-midnight/85 px-3.5 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            Klik untuk perbesar
+          </span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-7 lg:gap-9">
+        {DASHBOARD_STAGE.notes.map((note) => (
+          <div class="flex items-stretch gap-4">
+            <span class="w-0.5 shrink-0 bg-brand" aria-hidden="true"></span>
+            <div class="flex flex-col gap-2">
+              <h3 class="text-[15px] font-semibold text-ink">{note.title}</h3>
+              <p class="text-xs leading-5 text-muted">{note.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

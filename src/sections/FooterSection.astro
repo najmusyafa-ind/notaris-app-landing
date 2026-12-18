@@ -1,0 +1,82 @@
+---
+import { SITE } from '../data/site';
+import LogoMark from '../components/ui/LogoMark.astro';
+---
+
+<footer class="border-t border-[var(--border-hairline)] bg-linen pt-14 pb-10 lg:pt-16 lg:pb-12">
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <div class="grid gap-10 md:grid-cols-3 lg:grid-cols-[minmax(0,400px)_220px_minmax(0,340px)] lg:justify-between">
+      <!-- Identitas Produk -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <LogoMark size="sm" />
+          <span class="text-[15px] font-semibold text-ink">{SITE.fullBrand}</span>
+        </div>
+        <p class="max-w-[380px] text-[15px] leading-6 text-muted">
+          Sistem Manajemen Administrasi Notaris dan PPAT berbasis Web. Akses klien di{' '}
+          <a
+            href={SITE.appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-brand-deep"
+          >client.suasanadeveloper.com</a>.
+        </p>
+      </div>
+
+      <!-- Navigasi Platform -->
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xs font-semibold text-ink">Platform</h2>
+        <ul class="flex flex-col gap-2.5 text-[15px] text-muted">
+          <li>
+            <a href="#tampilan-sistem" class="hover:text-brand-deep">Tampilan Sistem</a>
+          </li>
+          <li>
+            <a href="#ekosistem-qr" class="hover:text-brand-deep">Ekosistem QR Code</a>
+          </li>
+          <li>
+            <a href="#keamanan-jabatan" class="hover:text-brand-deep">Keamanan & PIN 6 Digit</a>
+          </li>
+          <li>
+            <a href="#modul-back-office" class="hover:text-brand-deep">19 Modul Back Office</a>
+          </li>
+          <li>
+            <a href="#faq" class="hover:text-brand-deep">FAQ</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Kontak Suasana Developer -->
+      <div class="flex flex-col gap-3">
+        <h2 class="text-xs font-semibold text-ink">{SITE.makerName}</h2>
+        <ul class="flex flex-col gap-2.5 text-[15px] text-muted">
+          <li>
+            <a
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-deep"
+            >
+              WhatsApp Demo: Hubungi Tim Sales
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-deep"
+            >
+              Portal Klien: client.suasanadeveloper.com
+            </a>
+          </li>
+          <li>Berbasis Web (Chrome, Edge, Firefox)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-2 border-t border-[var(--border-hairline)] pt-6 text-xs text-muted sm:flex-row sm:items-center">
+      <p>{SITE.makerName} | {SITE.productName}</p>
+      <p>Sistem Administrasi Notaris & PPAT Berbasis Web</p>
+    </div>
+  </div>
+</footer>

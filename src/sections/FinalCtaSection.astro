@@ -1,0 +1,53 @@
+---
+import { FINAL_CTA } from '../data/landing';
+import { SITE } from '../data/site';
+import PillButton from '../components/ui/PillButton.astro';
+---
+
+<section class="bg-ivory pt-4 pb-16 lg:pb-24">
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <div class="relative flex min-h-[300px] items-center overflow-hidden rounded-3xl bg-midnight px-6 py-12 sm:px-10 lg:min-h-[340px] lg:px-[72px] lg:py-16">
+      <img
+        src="/images/art_cta_backdrop.webp"
+        alt=""
+        aria-hidden="true"
+        width="1200"
+        height="340"
+        loading="eager"
+        decoding="async"
+        class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-right"
+      />
+
+      <div class="relative z-10 flex w-full flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="flex max-w-[580px] flex-col gap-4">
+          <h2 class="font-serif text-[30px] leading-[1.2] font-semibold tracking-[-0.015em] text-[var(--text-on-dark)] lg:text-[36px] lg:leading-[44px]">
+            {FINAL_CTA.headingLines.map((line, index) => (
+              <>
+                {line}
+                {index < FINAL_CTA.headingLines.length - 1 && <br />}
+              </>
+            ))}
+          </h2>
+          <p class="max-w-[540px] text-[15px] leading-6 text-[var(--text-on-dark-muted)]">
+            {FINAL_CTA.lead}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <PillButton
+            href={SITE.whatsappUrl}
+            label={FINAL_CTA.primaryLabel}
+            variant="coral"
+            external
+          />
+          <PillButton
+            href={SITE.appUrl}
+            label={FINAL_CTA.secondaryLabel}
+            variant="outlineDark"
+            external
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

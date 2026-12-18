@@ -1,0 +1,26 @@
+---
+import { WORKFLOW_STEPS } from '../data/landing';
+---
+
+<section class="bg-ivory pt-16 pb-12 lg:pt-[104px] lg:pb-24">
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <h2 class="max-w-[720px] font-serif text-[30px] leading-[1.2] font-semibold tracking-[-0.015em] text-ink lg:text-[36px] lg:leading-[44px]">
+      Empat langkah dari input klien hingga laporan PDF
+    </h2>
+
+    <ol class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      {WORKFLOW_STEPS.map((step) => (
+        <li class="flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <span class="font-serif text-[36px] leading-none font-semibold text-brand-deep">
+              {step.number}
+            </span>
+            <span class="h-px flex-1 bg-[var(--border-hairline)]" aria-hidden="true"></span>
+          </div>
+          <h3 class="text-xl leading-7 font-semibold text-ink">{step.title}</h3>
+          <p class="text-[15px] leading-6 text-muted">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

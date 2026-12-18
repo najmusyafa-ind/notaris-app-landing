@@ -1,0 +1,60 @@
+---
+import { QR_ECOSYSTEM } from '../data/landing';
+import ZoomableShot from '../components/ui/ZoomableShot.astro';
+---
+
+<section id="ekosistem-qr" class="bg-ivory py-16 lg:py-[112px]">
+  <div class="mx-auto max-w-[1200px] px-5 xl:px-0">
+    <!-- Ilustrasi dan penjelasan QR -->
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-[72px]">
+      <div class="overflow-hidden rounded-2xl">
+        <img
+          src={QR_ECOSYSTEM.artwork.src}
+          alt={QR_ECOSYSTEM.artwork.alt}
+          width={QR_ECOSYSTEM.artwork.width}
+          height={QR_ECOSYSTEM.artwork.height}
+          loading="lazy"
+          decoding="async"
+          class="block h-auto w-full"
+        />
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <h2 class="font-serif text-[30px] leading-[1.2] font-semibold tracking-[-0.015em] text-ink lg:text-[36px] lg:leading-[44px]">
+          {QR_ECOSYSTEM.headingLines.map((line, index) => (
+            <>
+              {line}
+              {index < QR_ECOSYSTEM.headingLines.length - 1 && <br />}
+            </>
+          ))}
+        </h2>
+
+        <p class="max-w-[520px] text-[15px] leading-[26px] text-muted">
+          {QR_ECOSYSTEM.lead}
+        </p>
+
+        <div class="flex flex-col divide-y divide-[var(--border-hairline)] pt-2">
+          {QR_ECOSYSTEM.points.map((point, index) => (
+            <div class:list={['flex flex-col gap-1', index === 0 ? 'pb-4' : 'py-4']}>
+              <h3 class="text-[15px] font-semibold text-ink">{point.title}</h3>
+              <p class="text-xs leading-5 text-muted">{point.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 tangkapan layar ekosistem QR -->
+    <div class="mt-14 grid grid-cols-1 items-start gap-7 md:grid-cols-3 lg:mt-16 lg:grid-cols-[568fr_344fr_232fr]">
+      {QR_ECOSYSTEM.triptych.map((shot) => (
+        <ZoomableShot
+          src={shot.src}
+          alt={shot.alt}
+          caption={shot.caption}
+          width={shot.width}
+          height={shot.height}
+        />
+      ))}
+    </div>
+  </div>
+</section>
