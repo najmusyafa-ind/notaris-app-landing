@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Environment & local secrets
+.env
+.env.*
+
+# Editor & Obsidian local workspace state
+.obsidian/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
