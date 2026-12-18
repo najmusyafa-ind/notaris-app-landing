@@ -1,0 +1,36 @@
+/* Variabel warna dan font yang disesuaikan dengan desain FigCraft */
+
+:root {
+  /* Latar Halaman & Permukaan */
+  --bg-ivory: #fffdfb;
+  --bg-linen: #f7f1eb;
+  --bg-blush: #f8ede4;
+  --bg-midnight: #111827;
+  --bg-midnight-card: #1a2336;
+
+  /* Warna teks */
+  --text-ink: #162033;
+  --text-muted: #4b5565;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd5e1;
+
+  /* Warna brand (digelapkan sedikit dari #f15a3b agar teks putih tetap jelas terbaca) */
+  --brand-primary: #d44224;
+  --brand-deep: #b5341a;
+  --brand-brass: #d4a04e;
+
+  /* Warna Status */
+  --status-emerald: #15803d;
+
+  /* Garis batas tipis */
+  --border-hairline: rgba(22, 32, 51, 0.08);
+  --border-on-dark: rgba(255, 255, 255, 0.1);
+
+  /* Font utama */
+  --font-family-serif: 'Playfair Display', Georgia, serif;
+  --font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Bayangan Halus */
+  --shadow-window: 0 20px 44px rgba(22, 32, 51, 0.11);
+  --shadow-card: 0 14px 32px rgba(22, 32, 51, 0.08);
+}
