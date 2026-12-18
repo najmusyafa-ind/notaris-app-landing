@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'coral' | 'ink' | 'linen' | 'outlineDark';
+  size?: 'sm' | 'md';
+  external?: boolean;
+  fullWidth?: boolean;
+}
+
+const {
+  href,
+  label,
+  variant = 'coral',
+  size = 'md',
+  external = false,
+  fullWidth = false
+} = Astro.props;
+
+const variantStyles: Record<NonNullable<Props['variant']>, string> = {
+  coral: 'bg-brand text-white hover:bg-brand-deep active:translate-y-px',
+  ink: 'bg-midnight text-white hover:bg-[#1e293b] active:translate-y-px',
+  linen:
+    'border border-[var(--border-hairline)] bg-linen text-ink hover:bg-blush active:translate-y-px',
+  outlineDark:
+    'border border-[var(--border-on-dark)] bg-midnight-card text-[var(--text-on-dark)] hover:bg-[#232f47] active:translate-y-px'
+};
+
+const sizeStyles: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-5 py-2.5 text-xs',
+  md: 'px-7 py-3.5 text-[15px]'
+};
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'inline-flex items-center justify-center rounded-full font-semibold transition-colors duration-200',
+    variantStyles[variant],
+    sizeStyles[size],
+    fullWidth ? 'w-full' : ''
+  ]}
+>
+  {label}
+</a>

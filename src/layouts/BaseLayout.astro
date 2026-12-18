@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE.seo.title,
+  description = SITE.seo.description
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = new URL('/images/art_hero_notary.webp', Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.productName,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web Browser (Chrome, Edge, Firefox)',
+  url: SITE.appUrl,
+  description,
+  creator: {
+    '@type': 'Organization',
+    name: SITE.makerName
+  }
+};
+const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Metadata OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={safeJsonLd} />
+  </head>
+
+  <body class="bg-ivory text-ink antialiased overflow-x-clip">
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-midnight focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Langsung ke konten utama
+    </a>
+
+    <slot />
+
+    <!-- Modal preview tangkapan layar -->
+    <dialog
+      id="shot-lightbox"
+      aria-labelledby="lightbox-caption"
+      class="m-auto max-h-[92vh] max-w-[92vw] rounded-2xl border border-[var(--border-on-dark)] bg-midnight p-3 text-white backdrop:bg-midnight/80 backdrop:backdrop-blur-xs"
+    >
+      <div class="flex items-center justify-between gap-4 px-1 pb-3">
+        <p id="lightbox-caption" class="text-xs text-[var(--text-on-dark-muted)]"></p>
+        <button
+          type="button"
+          id="lightbox-close"
+          aria-label="Tutup tampilan perbesar"
+          class="rounded-full border border-[var(--border-on-dark)] bg-midnight-card px-3.5 py-1 text-xs font-semibold text-white hover:bg-[#24304a]"
+        >
+          Tutup
+        </button>
+      </div>
+      <img
+        id="lightbox-img"
+        alt=""
+        class="max-h-[80vh] w-auto max-w-full rounded-xl bg-white object-contain"
+      />
+    </dialog>
+
+    <script>
+      // Preview gambar pakai dialog bawaan browser
+      const dialog = document.getElementById('shot-lightbox') as HTMLDialogElement | null;
+      const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const capEl = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+
+      document.querySelectorAll<HTMLElement>('[data-lightbox-src]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (!dialog || !imgEl) return;
+          const src = trigger.dataset.lightboxSrc || '';
+          const caption = trigger.dataset.lightboxCaption || '';
+          if (!src) return;
+          imgEl.src = src;
+          imgEl.alt = caption;
+          if (capEl) capEl.textContent = caption;
+          dialog.showModal();
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog?.addEventListener('close', () => {
+        imgEl?.removeAttribute('src');
+      });
+
+      // Menu navigasi mobile
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav-panel');
+      if (menuBtn && mobileNav) {
+        const closeMenu = () => {
+          mobileNav.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        };
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileNav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
+            closeMenu();
+            menuBtn.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

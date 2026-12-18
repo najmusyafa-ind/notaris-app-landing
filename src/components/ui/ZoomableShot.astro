@@ -1,0 +1,67 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  lightboxCaption?: string;
+  width: number;
+  height: number;
+  dark?: boolean;
+  frameless?: boolean;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  lightboxCaption,
+  width,
+  height,
+  dark = false,
+  frameless = false
+} = Astro.props;
+
+const modalText = lightboxCaption || caption || alt;
+---
+
+<figure class="flex flex-col gap-3">
+  <button
+    type="button"
+    data-lightbox-src={src}
+    data-lightbox-caption={modalText}
+    aria-label={`Perbesar tampilan: ${modalText}`}
+    class:list={[
+      'group relative block w-full cursor-zoom-in overflow-hidden text-left transition-transform duration-200 hover:-translate-y-0.5',
+      frameless
+        ? 'rounded-xl bg-white'
+        : dark
+          ? 'rounded-2xl border border-[var(--border-on-dark)] bg-midnight-card'
+          : 'rounded-2xl border border-[var(--border-hairline)] bg-white shadow-[var(--shadow-card)]'
+    ]}
+  >
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      class="block h-auto w-full"
+    />
+    <span
+      class="pointer-events-none absolute right-3 bottom-3 rounded-full bg-midnight/85 px-3 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+    >
+      Perbesar
+    </span>
+  </button>
+  {caption && (
+    <figcaption
+      class:list={[
+        'text-xs leading-relaxed',
+        dark ? 'text-[var(--text-on-dark-muted)]' : 'text-muted'
+      ]}
+    >
+      {caption}
+    </figcaption>
+  )}
+</figure>
